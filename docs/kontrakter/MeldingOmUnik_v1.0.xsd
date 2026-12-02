@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xsd:schema xmlns="folkeregisteret:melding:meldingomunik:v1" xmlns:skatt="http://www.skatteetaten.no/xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="folkeregisteret:melding:meldingomunik:v1">
+<xsd:schema xmlns="folkeregisteret:melding:meldingomunik:v1" xmlns:skatt="http://www.skatteetaten.no/xsd" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:xsd="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="folkeregisteret:melding:meldingomunik:v1">
+  <xsd:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="DigitalSignatur.xsd" />
   <xsd:annotation>
     <xsd:documentation>
       <xsd:attribute fixed="2026-06-04T10:49:50.971+0200" name="generertDato" />
@@ -19,6 +20,7 @@
     <xsd:sequence>
       <xsd:element name="innsending" type="Innsending" />
       <xsd:element name="forespoersel" type="ForespoerselOmUnik" />
+      <xsd:element ref="ds:Signature" />
     </xsd:sequence>
   </xsd:complexType>
   <xsd:complexType name="Folkeregisteridentifikator">
